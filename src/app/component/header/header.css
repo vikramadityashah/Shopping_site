@@ -1,0 +1,50 @@
+body {
+  padding-top: 90px;
+}
+
+.header i.fas {
+  float: right;
+  margin-left: 0;
+}
+
+.header-container {
+  background: linear-gradient(90deg, #000000, #1a1a1a, #2c2c2c);
+  box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+  border-bottom: 2px solid #ff6f61;
+  /* position: fixed; 
+  width: 100%;
+  background-color: #fff;
+  z-index: 500;    
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1); */
+}
+
+
+.header-title {
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, #ff6f61, #fcd34d, #38bdf8);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: gradientMove 4s infinite alternate;
+}
+
+
+@keyframes gradientMove {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+
+.header-title:hover {
+  text-shadow: 0 0 20px rgba(255, 111, 97, 0.7);
+  transform: scale(1.05);
+  transition: all 0.3s ease;
+}

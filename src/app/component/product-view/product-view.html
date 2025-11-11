@@ -1,0 +1,48 @@
+
+<!-- <div class="container-fluid header-container py-3">
+  <div class="row justify-content-center text-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="header">
+        <h3 class="header-title">Shopping Site</h3>
+      </div>
+    </div>
+  </div>
+</div> -->
+
+
+<div class="container-fluid py-5" style="background: linear-gradient(135deg, #f9fafb, #e3f2fd)">
+  <div class="row justify-content-center">
+    <div class="col-sm-6 col-md-4 col-lg-3 mt-4" *ngFor="let item of data?.products">
+      <div class="product-card">
+        <div class="product-img">
+        <img [routerLink]="['/product-details', item.id]" [src]="item.thumbnail" alt="img" class="img-fluid rounded-top" />
+           <span class="badge bg-success position-absolute top-0 end-0 m-2">{{item.availabilityStatus}}</span>
+        </div>
+
+        <div class="product-body text-center p-3">
+          <h5 class="product-title">{{ item.title }}</h5>
+          <p class="product-desc text-muted">
+            {{
+              item.description?.length > 80? (item.description | slice : 0 : 80) + '...': item.description
+            }}
+          </p>
+          <h4 class="product-price">₹{{ item.price }}</h4>
+
+          <ul class="list-unstyled small text-start px-2">
+            <li><i class="fa fa-star text-warning me-1"></i><strong>Rating : </strong>{{ item.rating }} / 5</li>
+            <li><i class="fa fa-shield-alt text-info me-1"></i><strong>Warranty : </strong>{{ item.warrantyInformation }}</li>
+            <li><i class="fa fa-undo text-secondary me-1"></i><strong>Return Policy : </strong>{{ item.returnPolicy }}</li>
+            <li><i class="fa fa-comments text-success me-1"></i><strong>Reviews : 
+
+            </strong>{{ item.reviews?.length || 0 }}</li>
+          </ul>
+
+          <button [routerLink]="['/product-details', item.id]" class="btn btn-outline-primary mt-2 w-100 view-btn"><i class="fa fa-info-circle me-2"></i>View Details</button>
+
+          <button (click)="addtocart(item)" class="btn btn-warning mt-3 w-100 add-btn"><i class="fa fa-cart-plus me-2"></i>Add to Cart</button>
+          <button (click)="remove(item)" class="btn btn-danger mt-3 w-100 remove-btn"><i class="fa fa-remove me-2"></i>Remove Item</button>
+        </div>
+      </div>
+    </div> 
+  </div>
+</div>
